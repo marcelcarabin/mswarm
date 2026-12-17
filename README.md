@@ -6,10 +6,33 @@ A fast terminal torrent client, in Rust. The engine is [librqbit](https://github
 - Built-in search (`/` or `--search`) over torrents-csv.com, plus any JSON index you add in the settings.
 - `--plain` prints one status line per second, for scripts and pipes.
 
+## Requirements
+
+- A Rust toolchain that supports edition 2024 (Rust 1.85 or newer), from <https://rustup.rs>.
+- macOS or Linux. The `o` and `f` keys use `open` on macOS and `xdg-open` elsewhere.
+
+## Install
+
 ```
 cargo install --path .
 mswarm --help
 ```
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| `a` | Add a magnet link, `.torrent` path or URL (pasting a magnet link also adds it) |
+| `/` or `s` | Search torrents; `enter` downloads the selected result |
+| `p` or space | Pause or resume the selected torrent |
+| `d` | Remove the torrent, keep the files (asks for `y` to confirm) |
+| `D` | Remove the torrent and delete its files (asks for `y` to confirm) |
+| `o` or `enter` | Open the downloaded file |
+| `f` | Open the torrent's folder, or the download folder |
+| `j` / `k` or arrows | Move |
+| `q` or `esc` | Quit |
+
+In search results: `s` sorts by seeders or by quality, `/` starts a new search, `j` / `k` or arrows move, `esc` or `q` returns to the list.
 
 ## Settings
 
@@ -38,3 +61,7 @@ mswarm --help
 - `title`: text with `{field}` placeholders. `hash`, `size`, `seeders`, `leechers` are field names; numbers may arrive as numbers or as text.
 
 Formerly named dc++. The data folder and the `.dcpp` marker file keep the old name, so earlier sessions still load.
+
+## License
+
+MIT. See `LICENSE`.

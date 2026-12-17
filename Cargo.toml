@@ -3,6 +3,8 @@ name = "mswarm"
 version = "0.1.0"
 edition = "2024"
 description = "Fast terminal torrent client built on librqbit"
+license = "MIT"
+repository = "https://github.com/marcelcarabin/mswarm"
 
 [dependencies]
 anyhow = "1"
